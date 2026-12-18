@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المشتركين | أكاديمية لين فور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.94);
+            --bg-input: rgba(15, 23, 42, 0.88);
+            --border-subtle: rgba(148, 163, 184, 0.22);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #eab308;
+            --accent-soft: rgba(234, 179, 8, 0.16);
+        }
+        html.light {
+            --bg-main: #f7f5f0;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-input: rgba(250, 250, 249, 0.95);
+            --border-subtle: rgba(24, 24, 27, 0.1);
+            --text-main: #18181b;
+            --text-muted: #57534e;
+            --accent: #d97706;
+            --accent-soft: rgba(217, 119, 6, 0.12);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.09), transparent 36%),
+                radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.07), transparent 38%),
+                var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .card-glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-glass::before { display: none; }
+        .card-glass:hover {
+            border-color: rgba(245, 158, 11, 0.32);
+        }
+        .input-surface {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .input-surface:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+        }
+        .text-muted { color: var(--text-muted); }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .gold-ring {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 45%, #b45309 100%);
+            padding: 3px;
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gold-ring:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 34px rgba(245, 158, 11, 0.35);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+            color: #111111;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-gold:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32);
+        }
+        .tab-btn {
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-input);
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .tab-btn:hover {
+            border-color: rgba(245, 158, 11, 0.45);
+            color: var(--text-main);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+            color: #111111;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+        }
+        .auth-mode-btn {
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .auth-mode-btn.active {
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+        .tab-panel {
+            animation: panelFade 0.28s ease;
+        }
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+        }
+        .watermark-bg {
+            position: relative;
+        }
+        .watermark-text {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-8deg);
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            color: rgba(245, 158, 11, 0.045);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.35), transparent);
+        }
+        .dev-badge {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(24, 24, 27, 0.6));
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 999px; }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+    <!-- 1. الشاشة الافتتاحية -->
+    <div id="splashScreen" class="fixed inset-0 z-[9999] flex items-center justify-center bg-[#09090b] px-6 transition-opacity duration-500">
+        <div id="splashDev" class="text-center space-y-4">
+            <div class="mx-auto w-14 h-14 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin"></div>
+            <div>
+                <p class="text-xs tracking-[0.25em] text-amber-400/80 uppercase font-bold">Powered By</p>
+                <h2 class="text-3xl md:text-4xl font-black text-amber-400 tracking-wide mt-1">A.S.Developer</h2>
+                <p class="text-sm text-zinc-400 mt-1">أحمد السعداوي</p>
+            </div>
+        </div>
+        <div id="splashLogo" class="hidden flex-col items-center justify-center text-center">
+            <div class="gold-ring w-44 h-44 md:w-52 md:h-52 rounded-full">
+                <div class="w-full h-full rounded-full overflow-hidden bg-zinc-900">
+                    <img src="logo.jpg" alt="أكاديمية لين فور" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <h2 class="mt-5 text-2xl md:text-3xl font-black text-amber-400" data-i18n="academyName">أكاديمية لين فور</h2>
+            <p class="text-sm text-zinc-400 mt-1" data-i18n="portalSubtitle">بوابة متابعة المشتركين</p>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي والهيدر -->
+    <div class="relative z-40">
+        <div class="h-1 w-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600"></div>
+
+        <div id="topBar" class="bg-zinc-950/95 text-amber-400 border-b border-zinc-800/80 text-center py-1.5 text-[11px] md:text-xs font-bold tracking-wide">
+            <span data-i18n="creditText">تصميم وتطوير: أحمد السعداوي | A.S.Developer</span>
+        </div>
+
+        <header class="bg-[var(--bg-card)] border-b border-[var(--border-subtle)] px-4 md:px-8 py-3.5 shadow-sm">
+            <div class="max-w-4xl mx-auto flex items-center gap-3">
+                <div class="gold-ring w-11 h-11 rounded-full shrink-0">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-zinc-900">
+                        <img src="logo.jpg" alt="شعار الأكاديمية" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-base md:text-lg font-black leading-tight" data-i18n="academyName">أكاديمية لين فور</h1>
+                    <p class="text-[11px] text-amber-500 font-bold" data-i18n="portalBadge">بوابة المشتركين</p>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- شريط الأدوات والتبويبات الثابت الذي يتحرك مع الصفحة -->
+    <div class="sticky top-0 z-50 bg-[var(--bg-card)]/95 backdrop-blur-md border-b border-[var(--border-subtle)] px-4 md:px-8 py-2.5 shadow-sm">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 relative">
+            <span id="activeTabLabel" class="text-xs font-black text-amber-600 dark:text-amber-400 flex items-center gap-1.5 shrink-0">
+                <span>👤</span>
+                <span data-i18n="navAccount">حسابي</span>
+            </span>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button id="fullscreenBtn" type="button" onclick="toggleFullscreen()" class="input-surface px-2.5 py-2 rounded-xl text-sm font-black leading-none hover:border-amber-500 shrink-0" title="ملء الشاشة">⛶</button>
+                <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="input-surface px-2.5 py-2 rounded-xl text-xs font-black hover:border-amber-500 shrink-0">EN</button>
+                <button id="themeToggleBtn" type="button" onclick="toggleTheme()" class="input-surface px-2.5 py-2 rounded-xl text-xs font-black hover:border-amber-500 shrink-0" title="تبديل المظهر">☀️</button>
+                <button id="menuToggleBtn" type="button" onclick="toggleNavMenu()" class="input-surface px-3 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 hover:border-amber-500 shrink-0" aria-label="القائمة">
+                    <span class="flex flex-col gap-1 w-3.5">
+                        <span class="block h-0.5 w-full bg-current rounded"></span>
+                        <span class="block h-0.5 w-full bg-current rounded"></span>
+                        <span class="block h-0.5 w-full bg-current rounded"></span>
+                    </span>
+                    <span data-i18n="menuLabel">القائمة</span>
+                </button>
+            </div>
+
+            <nav id="navDrawer" class="hidden absolute top-full mt-2 start-0 w-64 bg-[var(--bg-card)] rounded-2xl p-2 shadow-2xl z-[999] space-y-1 border border-amber-500/35">
+                <button type="button" data-tab="academy" onclick="switchTab('academy'); closeNavMenu();" class="tab-btn w-full py-2.5 px-3.5 rounded-xl text-xs font-black flex items-center gap-2.5">
+                    <span>🏊</span>
+                    <span data-i18n="navAcademy">الأكاديمية</span>
+                </button>
+                <button type="button" data-tab="account" onclick="switchTab('account'); closeNavMenu();" class="tab-btn active w-full py-2.5 px-3.5 rounded-xl text-xs font-black flex items-center gap-2.5">
+                    <span>👤</span>
+                    <span data-i18n="navAccount">حسابي</span>
+                </button>
+                <button type="button" data-tab="dev" onclick="switchTab('dev'); closeNavMenu();" class="tab-btn w-full py-2.5 px-3.5 rounded-xl text-xs font-black flex items-center gap-2.5">
+                    <span>💻</span>
+                    <span data-i18n="navDev">المطور</span>
+                </button>
+                <div class="section-divider my-1"></div>
+                <a href="https://wa.me/201094531167?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20A.S.Developer%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%AF%D8%B9%D9%85%20%D9%81%D9%86%D9%8A%20%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%8A%D9%86%20%D9%81%D9%88%D8%B1" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-xl text-xs font-black flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/15 transition">
+                    <span>🛠️</span>
+                    <span data-i18n="navSupport">الدعم الفني</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-8">
+
+        <!-- 01 • قسم الأكاديمية -->
+        <section id="tab-academy" class="tab-panel hidden card-glass rounded-3xl p-6 md:p-8 shadow-2xl space-y-6">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div class="gold-ring w-24 h-24 rounded-full shrink-0">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-zinc-900">
+                        <img src="logo.jpg" alt="أكاديمية لين فور" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="text-center sm:text-start space-y-1.5 flex-1">
+                    <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/30 px-3 py-0.5 rounded-full" data-i18n="box1Tag">01 • الأكاديمية</span>
+                    <h2 class="text-2xl md:text-3xl font-black" data-i18n="academyName">أكاديمية لين فور</h2>
+                    <p class="text-sm text-muted leading-relaxed" data-i18n="academyDesc">
+                        أكاديمية متخصصة في التدريب الرياضي والسباحة وفق برامج منظمة تناسب جميع المستويات، مع متابعة دقيقة لحالة الاشتراك ومواعيد التجديد.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="space-y-3">
+                <h3 class="text-sm font-black text-amber-500" data-i18n="academyLinksTitle">روابط الأكاديمية الرسمية</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a href="https://www.instagram.com/lane4_academy?cnvx=MTY5MHBwYjhsaHAzcw==" target="_blank" rel="noopener noreferrer" class="input-surface hover:border-amber-500 rounded-2xl p-4 flex items-center gap-3.5 transition group">
+                        <span class="w-11 h-11 rounded-xl bg-pink-500/15 text-pink-500 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-black group-hover:text-amber-500 transition" data-i18n="linkIg">صفحة الإنستغرام</p>
+                            <p class="text-[11px] text-muted" data-i18n="linkIgSub">صور وتغطيات</p>
+                        </div>
+                    </a>
+                    <a href="https://www.snapchat.com/add/lane4academy" target="_blank" rel="noopener noreferrer" class="input-surface hover:border-amber-500 rounded-2xl p-4 flex items-center gap-3.5 transition group">
+                        <span class="w-11 h-11 rounded-xl bg-yellow-400/20 text-yellow-500 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.2 2c2.8 0 4.6 1.8 4.6 4.7 0 .8-.2 1.8-.3 2.3.3.2.8.2 1.2.1.5-.1 1-.1 1.3.3.3.4.2 1-.3 1.4-.5.4-1.3.7-1.5 1.1-.2.5.4 1.5 1.3 2.3.7.6 1.5 1 1.7 1.5.2.5-.3 1-1.2 1.2-.8.2-1.4.3-1.7.8-.2.4-.2 1-.6 1.2-.5.2-1.4-.1-2.4-.3-1-.2-1.7.1-2.4.7-.7.6-1.4 1.2-2.5 1.2s-1.8-.6-2.5-1.2c-.7-.6-1.4-.9-2.4-.7-1 .2-1.9.5-2.4.3-.4-.2-.4-.8-.6-1.2-.3-.5-.9-.6-1.7-.8-.9-.2-1.4-.7-1.2-1.2.2-.5 1-.9 1.7-1.5.9-.8 1.5-1.8 1.3-2.3-.2-.4-1-.7-1.5-1.1-.5-.4-.6-1-.3-1.4.3-.4.8-.4 1.3-.3.4.1.9.1 1.2-.1-.1-.5-.3-1.5-.3-2.3C7.6 3.8 9.4 2 12.2 2Z"/></svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-black group-hover:text-amber-500 transition" data-i18n="linkSnap">حساب السناب شات</p>
+                            <p class="text-[11px] text-muted" data-i18n="linkSnapSub">يوميات الأكاديمية</p>
+                        </div>
+                    </a>
+                    <a href="https://www.facebook.com/share/1A4qrxNnAo/" target="_blank" rel="noopener noreferrer" class="input-surface hover:border-amber-500 rounded-2xl p-4 flex items-center gap-3.5 transition group">
+                        <span class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-black group-hover:text-amber-500 transition" data-i18n="linkFb">صفحة الفيسبوك</p>
+                            <p class="text-[11px] text-muted" data-i18n="linkFbSub">أخبار وإعلانات</p>
+                        </div>
+                    </a>
+                    <a href="https://www.tiktok.com/@lane4.sports.acad?_r=1&_t=ZS-9CKvu8ZF2iP" target="_blank" rel="noopener noreferrer" class="input-surface hover:border-amber-500 rounded-2xl p-4 flex items-center gap-3.5 transition group">
+                        <span class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
+                        </span>
+                        <div>
+                            <p class="text-sm font-black group-hover:text-amber-500 transition" data-i18n="linkTt">صفحة التيك توك</p>
+                            <p class="text-[11px] text-muted" data-i18n="linkTtSub">مقاطع وتدريبات</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 • قسم حسابي (تسجيل دخول / إنشاء حساب بالإيميل والباسورد والكود) -->
+        <section id="tab-account" class="tab-panel card-glass watermark-bg rounded-3xl p-6 md:p-8 shadow-2xl space-y-6">
+            <span class="watermark-text">LANE FOUR • A.S.DEVELOPER</span>
+
+            <!-- واجهة تسجيل الدخول / إنشاء الحساب -->
+            <div id="authCard" class="relative z-10 space-y-5">
+                <div class="text-center space-y-2">
+                    <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/30 px-3 py-0.5 rounded-full" data-i18n="box2AccTag">02 • حساب المشترك</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-amber-500" data-i18n="authTitle">تابع اشتراكك من حسابك</h2>
+                    <p class="text-sm text-muted max-w-xl mx-auto leading-relaxed" data-i18n="authDesc">
+                        سجّل دخولك مرة واحدة بالإيميل وكلمة المرور وكود المشترك ليبقى اشتراكك أمامك دائماً دون الحاجة للبحث في كل مرة.
+                    </p>
+                </div>
+
+                <!-- التبديل بين تسجيل الدخول وإنشاء حساب -->
+                <div class="max-w-lg mx-auto grid grid-cols-2 gap-2 input-surface p-1.5 rounded-2xl">
+                    <button id="modeLoginBtn" type="button" onclick="setAuthMode('login')" class="auth-mode-btn active py-2.5 rounded-xl text-xs md:text-sm font-black" data-i18n="modeLogin">تسجيل الدخول</button>
+                    <button id="modeRegisterBtn" type="button" onclick="setAuthMode('register')" class="auth-mode-btn py-2.5 rounded-xl text-xs md:text-sm font-black" data-i18n="modeRegister">إنشاء حساب جديد</button>
+                </div>
+
+                <form id="authForm" class="max-w-lg mx-auto space-y-4">
+                    <div>
+                        <label for="emailInput" class="block text-xs font-bold mb-1.5" data-i18n="emailLabel">البريد الإلكتروني</label>
+                        <input id="emailInput" type="email" required placeholder="example@gmail.com" class="w-full p-3.5 input-surface rounded-2xl outline-none text-sm font-bold" dir="ltr">
+                    </div>
+                    <div>
+                        <label for="passwordInput" class="block text-xs font-bold mb-1.5" data-i18n="passwordLabel">كلمة المرور</label>
+                        <input id="passwordInput" type="password" required minlength="6" placeholder="••••••••" class="w-full p-3.5 input-surface rounded-2xl outline-none text-sm font-bold" dir="ltr">
+                    </div>
+                    <div id="confirmPasswordWrap" class="hidden">
+                        <label for="confirmPasswordInput" class="block text-xs font-bold mb-1.5" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
+                        <input id="confirmPasswordInput" type="password" minlength="6" placeholder="••••••••" class="w-full p-3.5 input-surface rounded-2xl outline-none text-sm font-bold" dir="ltr">
+                    </div>
+                    <div>
+                        <label for="codeInput" class="block text-xs font-bold mb-1.5" data-i18n="codeLabel">كود المشترك</label>
+                        <input id="codeInput" type="text" inputmode="numeric" pattern="\d{3}" maxlength="3" required placeholder="---" data-i18n-placeholder="codePlaceholder" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 3)" class="w-full p-3.5 input-surface rounded-2xl outline-none text-center text-lg font-black tracking-[0.3em] tabular-nums">
+                    </div>
+
+                    <button id="authSubmitBtn" type="submit" class="w-full btn-gold font-black py-3.5 rounded-2xl text-base" data-i18n="loginBtn">
+                        🔐 دخول إلى حسابي
+                    </button>
+                </form>
+
+                <!-- بطاقة الحصول على الكود عبر التواصل مع المطور -->
+                <div class="max-w-lg mx-auto input-surface rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border border-amber-500/25">
+                    <div class="text-center sm:text-start">
+                        <p class="text-xs font-black text-amber-500" data-i18n="needCodeTitle">لا تملك كود المشترك؟</p>
+                        <p class="text-[11px] text-muted mt-0.5" data-i18n="needCodeDesc">يمكنك استلام الكود الخاص بك بكل سهولة بالتواصل المباشر مع مطور النظام.</p>
+                    </div>
+                    <a href="https://wa.me/201094531167?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20A.S.Developer%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%8A%D9%86%20%D9%81%D9%88%D8%B1" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+                        <span>💬</span>
+                        <span data-i18n="getCodeBtn">احصل على الكود</span>
+                    </a>
+                </div>
+
+                <div id="authError" class="hidden max-w-lg mx-auto bg-rose-500/10 border border-rose-500/30 text-rose-500 rounded-xl p-3.5 text-sm font-bold text-center"></div>
+            </div>
+
+            <!-- لوحة متابعة الحساب بعد تسجيل الدخول -->
+            <div id="dashboardSection" class="hidden relative z-10 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="gold-ring w-14 h-14 rounded-full shrink-0">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-zinc-900">
+                                <img src="logo.jpg" alt="أكاديمية لين فور" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 id="resName" class="text-2xl font-black">---</h3>
+                                <span id="resCode" class="tabular-nums bg-amber-500/15 text-amber-500 border border-amber-500/30 px-2.5 py-0.5 rounded-lg text-xs font-black">#---</span>
+                            </div>
+                            <p id="loggedEmail" class="text-[11px] text-muted mt-0.5" dir="ltr">---</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="resStatusBadge" class="px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5">
+                            <span id="resStatusDot" class="pulse-dot bg-emerald-400"></span>
+                            <span id="resStatusText">---</span>
+                        </span>
+                        <button type="button" onclick="logoutAccount()" class="input-surface hover:border-rose-500 hover:text-rose-500 px-3 py-1.5 rounded-xl text-xs font-bold transition" data-i18n="logoutBtn">تسجيل الخروج</button>
+                    </div>
+                </div>
+
+                <!-- ختم تم التحقق -->
+                <div class="input-surface rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold border border-emerald-500/25">
+                    <span class="text-emerald-500 flex items-center gap-1.5"><span>✅</span> <span data-i18n="verifiedStamp">حساب موثّق — آخر تحديث</span></span>
+                    <span id="verifiedTime" class="text-muted tabular-nums">---</span>
+                </div>
+
+                <!-- عدّاد الأيام المتبقية -->
+                <div class="input-surface rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-muted font-bold" data-i18n="daysLeftLabel">الأيام المتبقية في الاشتراك</span>
+                        <span id="resDaysLeft" class="text-lg font-black text-amber-500 tabular-nums">---</span>
+                    </div>
+                    <div class="w-full bg-zinc-500/20 rounded-full h-2.5 overflow-hidden">
+                        <div id="resProgressBar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-muted pt-1 tabular-nums">
+                        <span><span data-i18n="startLabel">البداية:</span> <b id="resStartDate" class="text-inherit">---</b></span>
+                        <span><span data-i18n="endLabel">الانتهاء:</span> <b id="resEndDate" class="text-inherit">---</b></span>
+                    </div>
+                </div>
+
+                <!-- حالة المستحقات فقط -->
+                <div id="resRemainingCard" class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-amber-500" data-i18n="remainingLabel">المتبقي على المشترك</span>
+                    <span id="resRemaining" class="text-xl font-black text-amber-500 tabular-nums">0 ر.س</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg">
+                        <span>💬</span>
+                        <span data-i18n="whatsappBtn">تواصل / تجديد عبر واتساب</span>
+                    </a>
+                    <button type="button" onclick="refreshAccountData()" class="w-full input-surface hover:border-amber-500 font-black py-3.5 rounded-2xl flex items-center justify-center gap-2 transition">
+                        <span>🔄</span>
+                        <span data-i18n="refreshBtn">تحديث البيانات الآن</span>
+                    </button>
+                </div>
+
+                <!-- سجل التواريخ والحركات -->
+                <div class="space-y-3">
+                    <h4 class="text-base font-black text-amber-500 flex items-center gap-2">
+                        <span>🧾</span>
+                        <span data-i18n="historyTitle">سجل التجديدات ودفعات السداد</span>
+                    </h4>
+                    <div id="historyList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 • قسم المطور -->
+        <section id="tab-dev" class="tab-panel hidden card-glass rounded-3xl p-6 md:p-8 shadow-2xl space-y-6">
+            <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div class="gold-ring w-24 h-24 rounded-full shrink-0">
+                    <div class="w-full h-full rounded-full bg-zinc-900 flex items-center justify-center text-2xl font-black text-amber-400">
+                        A.S
+                    </div>
+                </div>
+                <div class="text-center sm:text-start space-y-1.5 flex-1">
+                    <span class="inline-block text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-500 border border-amber-500/30 px-3 py-0.5 rounded-full" data-i18n="box3DevTag">03 • المطور</span>
+                    <h2 class="text-2xl md:text-3xl font-black flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span>أحمد السعداوي</span>
+                        <span class="dev-badge text-amber-400 text-xs font-black px-3 py-1 rounded-xl tracking-wide">A.S.Developer</span>
+                    </h2>
+                    <p class="text-sm text-muted leading-relaxed" data-i18n="devBio">
+                        مطور ويب ومصمم واجهات — متخصص في بناء أنظمة إدارة الأكاديميات، الجيمات، والمواقع التفاعلية المرتبطة بقواعد بيانات سحابية (Firebase).
+                    </p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a href="https://wa.me/201094531167?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20A.S.Developer" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition shadow-lg">
+                    <span>💬</span>
+                    <span data-i18n="devContactBtn">تواصل مع المطور عبر واتساب</span>
+                </a>
+                <button type="button" onclick="switchTab('account')" class="btn-gold font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2">
+                    <span>👤</span>
+                    <span data-i18n="goAccountBtn">الانتقال إلى حسابي</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="card-glass border-t border-x-0 border-b-0 py-4 px-4 text-center">
+        <button type="button" onclick="switchTab('dev')" class="inline-flex items-center gap-2 text-xs md:text-sm text-muted hover:text-amber-500 transition font-bold">
+            <span data-i18n="footerPrefix">تصميم وتطوير</span>
+            <span class="bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-300 px-3 py-1 rounded-xl text-xs font-black">أحمد السعداوي | A.S.Developer</span>
+        </button>
+    </footer>
+
+    <script>
+        const I18N = {
+            ar: {
+                academyName: "أكاديمية لين فور",
+                portalSubtitle: "بوابة متابعة المشتركين",
+                portalBadge: "بوابة المشتركين",
+                creditText: "تصميم وتطوير: أحمد السعداوي | A.S.Developer",
+                navAcademy: "الأكاديمية",
+                navAccount: "حسابي",
+                navDev: "المطور",
+                box1Tag: "01 • الأكاديمية",
+                academyDesc: "أكاديمية متخصصة في التدريب الرياضي والسباحة وفق برامج منظمة تناسب جميع المستويات، مع متابعة دقيقة لحالة الاشتراك ومواعيد التجديد.",
+                academyLinksTitle: "روابط الأكاديمية الرسمية",
+                linkIg: "صفحة الإنستغرام",
+                linkIgSub: "صور وتغطيات",
+                linkSnap: "حساب السناب شات",
+                linkSnapSub: "يوميات الأكاديمية",
+                linkFb: "صفحة الفيسبوك",
+                linkFbSub: "أخبار وإعلانات",
+                linkTt: "صفحة التيك توك",
+                linkTtSub: "مقاطع وتدريبات",
+                box2AccTag: "02 • حساب المشترك",
+                authTitle: "تابع اشتراكك من حسابك",
+                authDesc: "سجّل دخولك مرة واحدة بالإيميل وكلمة المرور وكود المشترك ليبقى اشتراكك أمامك دائماً دون الحاجة للبحث في كل مرة.",
+                modeLogin: "تسجيل الدخول",
+                modeRegister: "إنشاء حساب جديد",
+                emailLabel: "البريد الإلكتروني",
+                menuLabel: "القائمة",
+                navSupport: "الدعم الفني",
+                passwordLabel: "كلمة المرور",
+                confirmPasswordLabel: "تأكيد كلمة المرور",
+                passwordMismatch: "كلمتا المرور غير متطابقتين. تأكد من كتابتهما بشكل صحيح.",
+                emailVerifySent: "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. فعّل الحساب من بريدك لتأكيد ملكيته.",
+                codeLabel: "كود المشترك",
+                codePlaceholder: "---",
+                loginBtn: "🔐 دخول إلى حسابي",
+                registerBtn: "✨ إنشاء الحساب وربط الكود",
+                processing: "جاري التحقق...",
+                needCodeTitle: "لا تملك كود المشترك؟",
+                needCodeDesc: "يمكنك استلام الكود الخاص بك بكل سهولة بالتواصل المباشر مع مطور النظام.",
+                getCodeBtn: "احصل على الكود",
+                logoutBtn: "تسجيل الخروج",
+                refreshBtn: "تحديث البيانات الآن",
+                verifiedStamp: "حساب موثّق — آخر تحديث",
+                daysLeftLabel: "الأيام المتبقية في الاشتراك",
+                startLabel: "البداية:",
+                endLabel: "الانتهاء:",
+                remainingLabel: "المتبقي على المشترك",
+                noDebt: "لا توجد مستحقات ✅",
+                whatsappBtn: "تواصل / تجديد عبر واتساب",
+                historyTitle: "سجل التجديدات ودفعات السداد",
+                noHistory: "لا توجد حركات مسجلة حتى الآن",
+                box3DevTag: "03 • المطور",
+                devBio: "مطور ويب ومصمم واجهات — متخصص في بناء أنظمة إدارة الأكاديميات، الجيمات، والمواقع التفاعلية المرتبطة بقواعد بيانات سحابية (Firebase).",
+                devContactBtn: "تواصل مع المطور عبر واتساب",
+                goAccountBtn: "الانتقال إلى حسابي",
+                footerPrefix: "تصميم وتطوير",
+                codeNotFound: "لم يتم العثور على مشترك بهذا الكود. تأكد من الرقم أو تواصل مع المطور للحصول على الكود الصحيح.",
+                codeMismatch: "الكود المدخل لا يطابق الكود المرتبط بهذا الحساب.",
+                authErrGeneric: "تأكد من صحة البريد الإلكتروني وكلمة المرور (6 أحرف على الأقل).",
+                emailInUse: "هذا البريد مسجل بالفعل. استخدم تبويب (تسجيل الدخول).",
+                connErr: "تعذر الاتصال بالبيانات حالياً، تأكد من اتصال الإنترنت أو إعدادات Firebase.",
+                statusActive: "نشط",
+                statusSoon: "ينتهي قريباً",
+                statusExpired: "منتهي",
+                currency: "ر.س",
+                typeNew: "بداية اشتراك",
+                typeRenew: "تجديد اشتراك",
+                typeDebt: "تسوية / سداد",
+                dateLabel: "التاريخ:",
+                daysUnit: (n) => n < 0 ? `منتهي منذ ${Math.abs(n)} يوم` : n === 0 ? "ينتهي اليوم" : `باقي ${n} يوم`
+            },
+            en: {
+                academyName: "Lane Four Academy",
+                portalSubtitle: "Subscriber Tracking Portal",
+                portalBadge: "Subscriber Portal",
+                creditText: "Designed & Developed by: Ahmed El-Saadawy | A.S.Developer",
+                navAcademy: "Academy",
+                navAccount: "My Account",
+                navDev: "Developer",
+                box1Tag: "01 • Academy",
+                academyDesc: "Sports and swimming academy with structured programs for all levels, providing clear subscription status and renewal tracking.",
+                academyLinksTitle: "Official Academy Links",
+                linkIg: "Instagram Page",
+                linkIgSub: "Photos & updates",
+                linkSnap: "Snapchat Account",
+                linkSnapSub: "Daily stories",
+                linkFb: "Facebook Page",
+                linkFbSub: "News & announcements",
+                linkTt: "TikTok Page",
+                linkTtSub: "Clips & training",
+                box2AccTag: "02 • Subscriber Account",
+                authTitle: "Track Your Subscription",
+                authDesc: "Sign in once with your email, password, and subscriber code to keep your subscription always ready without searching every time.",
+                modeLogin: "Sign In",
+                modeRegister: "Create Account",
+                emailLabel: "Email Address",
+                menuLabel: "Menu",
+                navSupport: "Support",
+                passwordLabel: "Password",
+                confirmPasswordLabel: "Confirm Password",
+                passwordMismatch: "Passwords do not match. Please re-enter them carefully.",
+                emailVerifySent: "A verification email has been sent. Please verify your inbox to confirm ownership.",
+                codeLabel: "Subscriber Code",
+                codePlaceholder: "---",
+                loginBtn: "🔐 Sign In to My Account",
+                registerBtn: "✨ Create Account & Link Code",
+                processing: "Verifying...",
+                needCodeTitle: "Don't have your subscriber code?",
+                needCodeDesc: "Easily receive your personal code by contacting the system developer directly.",
+                getCodeBtn: "Get Your Code",
+                logoutBtn: "Sign Out",
+                refreshBtn: "Refresh Data",
+                verifiedStamp: "Verified account — last updated",
+                daysLeftLabel: "Days Remaining",
+                startLabel: "Start:",
+                endLabel: "End:",
+                remainingLabel: "Remaining Balance",
+                noDebt: "No Dues ✅",
+                whatsappBtn: "Contact / Renew on WhatsApp",
+                historyTitle: "Renewals & Payment Activity",
+                noHistory: "No activity records found yet",
+                box3DevTag: "03 • Developer",
+                devBio: "Web developer & UI designer specializing in academy, gym, and interactive cloud-connected systems (Firebase).",
+                devContactBtn: "Contact Developer on WhatsApp",
+                goAccountBtn: "Go to My Account",
+                footerPrefix: "Designed & Developed by",
+                codeNotFound: "No subscriber found with this code. Please verify it or contact the developer.",
+                codeMismatch: "The entered code does not match the code linked to this account.",
+                authErrGeneric: "Please check your email and password (minimum 6 characters).",
+                emailInUse: "This email is already registered. Please switch to Sign In.",
+                connErr: "Unable to connect right now. Please check internet or Firebase settings.",
+                statusActive: "Active",
+                statusSoon: "Expiring Soon",
+                statusExpired: "Expired",
+                currency: "SAR",
+                typeNew: "Subscription Start",
+                typeRenew: "Renewal",
+                typeDebt: "Settlement",
+                dateLabel: "Date:",
+                daysUnit: (n) => n < 0 ? `Expired ${Math.abs(n)} day(s) ago` : n === 0 ? "Expires Today" : `${n} day(s) left`
+            }
+        };
+
+        window.authMode = 'login';
+        window.setAuthMode = (mode) => {
+            window.authMode = mode;
+            const t = I18N[window.currentLang];
+            document.getElementById('modeLoginBtn').classList.toggle('active', mode === 'login');
+            document.getElementById('modeRegisterBtn').classList.toggle('active', mode === 'register');
+            const confirmWrap = document.getElementById('confirmPasswordWrap');
+            const confirmInput = document.getElementById('confirmPasswordInput');
+            const isReg = mode === 'register';
+            confirmWrap.classList.toggle('hidden', !isReg);
+            confirmInput.required = isReg;
+            if (!isReg) confirmInput.value = '';
+            document.getElementById('authSubmitBtn').textContent = mode === 'login' ? t.loginBtn : t.registerBtn;
+            document.getElementById('authError').classList.add('hidden');
+        };
+
+        window.switchTab = (tabName) => {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabName);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+            });
+            const t = I18N[window.currentLang] || I18N.ar;
+            const activeLabel = document.getElementById('activeTabLabel');
+            if (activeLabel) {
+                const icon = tabName === 'academy' ? '🏊' : tabName === 'dev' ? '💻' : '👤';
+                const text = tabName === 'academy' ? t.navAcademy : tabName === 'dev' ? t.navDev : t.navAccount;
+                activeLabel.innerHTML = `<span>${icon}</span><span>${text}</span>`;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.currentLang = localStorage.getItem('portal_lang') || 'ar';
+        window.applyTranslations = () => {
+            const t = I18N[window.currentLang];
+            document.documentElement.lang = window.currentLang;
+            document.documentElement.dir = window.currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langToggleBtn').textContent = window.currentLang === 'ar' ? 'EN' : 'عربي';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+            document.getElementById('authSubmitBtn').textContent = window.authMode === 'login' ? t.loginBtn : t.registerBtn;
+            if (window.lastShownSub) window.rerenderCurrentSub();
+        };
+
+        window.toggleLanguage = () => {
+            window.currentLang = window.currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('portal_lang', window.currentLang);
+            window.applyTranslations();
+        };
+
+        window.applyTheme = (mode) => {
+            const isLight = mode === 'light';
+            document.documentElement.classList.toggle('light', isLight);
+            document.getElementById('themeToggleBtn').textContent = isLight ? '🌙' : '☀️';
+            localStorage.setItem('portal_theme', mode);
+        };
+
+        window.toggleTheme = () => {
+            const isLight = document.documentElement.classList.contains('light');
+            window.applyTheme(isLight ? 'dark' : 'light');
+        };
+
+        window.toggleFullscreen = async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (e) {
+                console.warn(e);
+            }
+        };
+        window.toggleNavMenu = () => {
+            const drawer = document.getElementById('navDrawer');
+            if (drawer) drawer.classList.toggle('hidden');
+        };
+        window.closeNavMenu = () => {
+            const drawer = document.getElementById('navDrawer');
+            if (drawer) drawer.classList.add('hidden');
+        };
+        document.addEventListener('click', (e) => {
+            const drawer = document.getElementById('navDrawer');
+            const btn = document.getElementById('menuToggleBtn');
+            if (!drawer || !btn) return;
+            if (!drawer.contains(e.target) && !btn.contains(e.target)) {
+                drawer.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('fullscreenBtn');
+            if (btn) btn.textContent = document.fullscreenElement ? '🗗' : '⛶';
+        });
+
+
+
+        window.addEventListener('DOMContentLoaded', () => {
+            window.applyTheme(localStorage.getItem('portal_theme') || 'light');
+            window.applyTranslations();
+
+            const splash = document.getElementById('splashScreen');
+            const dev = document.getElementById('splashDev');
+            const logo = document.getElementById('splashLogo');
+            setTimeout(() => {
+                dev.classList.add('hidden');
+                logo.classList.remove('hidden');
+                logo.classList.add('flex');
+            }, 950);
+            setTimeout(() => {
+                splash.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => splash.remove(), 550);
+            }, 2200);
+        });
+
+        window.I18N = I18N;
+    </script>
+
+    <!-- Firebase SDK (Auth + Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { initializeFirestore, collection, doc, getDoc, setDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const ACADEMY_WHATSAPP = "966050732774";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDxbhfTWqjkLy7-H44erycH-SJgAYzc2wo",
+            authDomain: "whisper-novels.firebaseapp.com",
+            databaseURL: "https://whisper-novels-default-rtdb.firebaseio.com",
+            projectId: "whisper-novels",
+            storageBucket: "whisper-novels.firebasestorage.app",
+            messagingSenderId: "711043428517",
+            appId: "1:711043428517:web:5503a770d75e1a996c9d4c",
+            measurementId: "G-3D5X1PT4JV"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = initializeFirestore(app, { experimentalForceLongPolling: true });
+
+        const SUBS_COL = "branch1_subscribers";
+        const RENEWALS_COL = "branch1_renewals";
+        const DEBTS_COL = "branch1_debts";
+        const DEBT_PAYMENTS_COL = "branch1_debt_payments";
+        const PORTAL_USERS_COL = "portal_users";
+
+        window.lastShownSub = null;
+        let currentCode = localStorage.getItem('portal_linked_code') || '';
+        let lastHistoryData = { remaining: 0, history: [] };
+
+        function getLocalDateStr(date = new Date()) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function diffDays(fromStr, toStr) {
+            const [y1, m1, d1] = fromStr.split('-').map(Number);
+            const [y2, m2, d2] = toStr.split('-').map(Number);
+            return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+        }
+
+        function normalizeDigits(str) {
+            return (str || '').toString().replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]).replace(/\D/g, '');
+        }
+
+        async function findSubscriberByCode(codeVal) {
+            const snap = await getDocs(query(collection(db, SUBS_COL), where("code", "==", codeVal)));
+            let matches = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            if (!matches.length) {
+                const allSnap = await getDocs(collection(db, SUBS_COL));
+                matches = allSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(s => normalizeDigits(s.code) === codeVal);
+            }
+            return matches[0] || null;
+        }
+
+        window.rerenderCurrentSub = () => {
+            const sub = window.lastShownSub;
+            if (!sub) return;
+            const t = window.I18N[window.currentLang];
+            const today = getLocalDateStr();
+            const daysLeft = diffDays(today, sub.endDate || today);
+            const totalDuration = Math.max(1, diffDays(sub.startDate || today, sub.endDate || today));
+            const pct = Math.max(0, Math.min(100, Math.round((daysLeft / totalDuration) * 100)));
+
+            document.getElementById('resName').textContent = sub.name || '---';
+            document.getElementById('resCode').textContent = '#' + (sub.code || '---');
+            document.getElementById('resStartDate').textContent = sub.startDate || '---';
+            document.getElementById('resEndDate').textContent = sub.endDate || '---';
+
+            const now = new Date();
+            document.getElementById('verifiedTime').textContent = `${getLocalDateStr(now)} • ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            const badge = document.getElementById('resStatusBadge');
+            const dot = document.getElementById('resStatusDot');
+            const txt = document.getElementById('resStatusText');
+            const daysEl = document.getElementById('resDaysLeft');
+            const bar = document.getElementById('resProgressBar');
+
+            let statusText = t.statusActive;
+            if (daysLeft < 0) {
+                statusText = t.statusExpired;
+                txt.textContent = t.statusExpired;
+                dot.className = 'pulse-dot bg-rose-500';
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 bg-rose-500/20 text-rose-500 border border-rose-500/40';
+                daysEl.className = 'text-lg font-black text-rose-500 tabular-nums';
+                bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-500';
+                bar.style.width = '100%';
+            } else if (daysLeft <= 7) {
+                statusText = t.statusSoon;
+                txt.textContent = t.statusSoon;
+                dot.className = 'pulse-dot bg-amber-400';
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 bg-amber-500/20 text-amber-500 border border-amber-500/40';
+                daysEl.className = 'text-lg font-black text-amber-500 tabular-nums';
+                bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-500';
+                bar.style.width = pct + '%';
+            } else {
+                txt.textContent = t.statusActive;
+                dot.className = 'pulse-dot bg-emerald-400';
+                badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 bg-emerald-500/20 text-emerald-500 border border-emerald-500/40';
+                daysEl.className = 'text-lg font-black text-emerald-500 tabular-nums';
+                bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-500';
+                bar.style.width = pct + '%';
+            }
+            daysEl.textContent = t.daysUnit(daysLeft);
+
+            const rem = lastHistoryData.remaining;
+            const remEl = document.getElementById('resRemaining');
+            const remCard = document.getElementById('resRemainingCard');
+            if (rem > 0) {
+                remEl.textContent = rem.toLocaleString() + ' ' + t.currency;
+                remEl.className = 'text-xl font-black text-amber-500 tabular-nums';
+                remCard.className = 'bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2';
+            } else {
+                remEl.textContent = t.noDebt;
+                remEl.className = 'text-lg font-black text-emerald-500';
+                remCard.className = 'bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2';
+            }
+
+            const msg = window.currentLang === 'ar'
+                ? `مرحباً إدارة أكاديمية لين فور،%0Aاستفسار / تجديد اشتراك:%0Aالاسم: ${encodeURIComponent(sub.name)}%0Aالكود: ${encodeURIComponent(sub.code || '---')}%0Aالحالة: ${encodeURIComponent(statusText)}`
+                : `Hello Lane Four Academy,%0AInquiry / Renewal for:%0AName: ${encodeURIComponent(sub.name)}%0ACode: ${encodeURIComponent(sub.code || '---')}`;
+            document.getElementById('whatsappBtn').href = `https://wa.me/${ACADEMY_WHATSAPP}?text=${msg}`;
+
+            const listEl = document.getElementById('historyList');
+            const history = lastHistoryData.history;
+            if (!history.length) {
+                listEl.innerHTML = `<p class="text-sm text-muted text-center py-4">${t.noHistory}</p>`;
+            } else {
+                listEl.innerHTML = history.map(h => {
+                    const label = h.kind === 'renew' ? t.typeRenew : h.kind === 'debt' ? t.typeDebt : t.typeNew;
+                    const badgeCls = h.kind === 'renew' ? 'bg-emerald-500/15 text-emerald-500' : h.kind === 'debt' ? 'bg-amber-500/15 text-amber-500' : 'bg-zinc-500/20 text-amber-400';
+                    return `
+                        <div class="input-surface rounded-xl p-3 flex items-center justify-between gap-2 text-sm">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeCls}">${label}</span>
+                            <span class="text-xs text-muted tabular-nums">${t.dateLabel} <b class="text-inherit">${h.date || '---'}</b></span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        };
+
+        async function loadSubscriberDashboard(sub, email) {
+            window.lastShownSub = sub;
+            currentCode = normalizeDigits(sub.code);
+            localStorage.setItem('portal_linked_code', currentCode);
+            document.getElementById('loggedEmail').textContent = email || '';
+            document.getElementById('authCard').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+
+            const [renSnap, debtSnap, paySnap] = await Promise.all([
+                getDocs(query(collection(db, RENEWALS_COL), where("subscriberId", "==", sub.id))).catch(() => ({ docs: [] })),
+                getDocs(query(collection(db, DEBTS_COL), where("subscriberId", "==", sub.id))).catch(() => ({ docs: [] })),
+                getDocs(query(collection(db, DEBT_PAYMENTS_COL), where("subscriberId", "==", sub.id))).catch(() => ({ docs: [] }))
+            ]);
+
+            const debtDoc = debtSnap.docs.length ? debtSnap.docs[0].data() : null;
+            const remaining = debtDoc ? Number(debtDoc.remainingAmount || 0) : Number(sub.remainingAmount || 0);
+
+            const history = [];
+            if (sub.firstStartDate) history.push({ date: sub.firstStartDate, kind: 'new' });
+            renSnap.docs.forEach(d => {
+                const r = d.data();
+                history.push({ date: r.renewDate || r.startDate || '', kind: 'renew' });
+            });
+            paySnap.docs.forEach(d => {
+                const p = d.data();
+                history.push({ date: p.paymentDate || p.date || '', kind: 'debt' });
+            });
+            history.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            lastHistoryData = { remaining, history };
+            window.rerenderCurrentSub();
+        }
+
+        window.refreshAccountData = async () => {
+            if (!currentCode) return;
+            const sub = await findSubscriberByCode(currentCode);
+            if (sub) await loadSubscriberDashboard(sub, auth.currentUser?.email || '');
+        };
+
+        window.logoutAccount = async () => {
+            await signOut(auth).catch(() => {});
+            localStorage.removeItem('portal_linked_code');
+            window.lastShownSub = null;
+            currentCode = '';
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('authCard').classList.remove('hidden');
+            document.getElementById('authError').classList.add('hidden');
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) return;
+            try {
+                let code = localStorage.getItem('portal_linked_code') || '';
+                const userDoc = await getDoc(doc(db, PORTAL_USERS_COL, user.uid)).catch(() => null);
+                if (userDoc && userDoc.exists() && userDoc.data().code) {
+                    code = normalizeDigits(userDoc.data().code);
+                }
+                if (code) {
+                    const sub = await findSubscriberByCode(code);
+                    if (sub) {
+                        await loadSubscriberDashboard(sub, user.email);
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const t = window.I18N[window.currentLang];
+            const errEl = document.getElementById('authError');
+            const btn = document.getElementById('authSubmitBtn');
+            errEl.classList.add('hidden');
+
+            const email = document.getElementById('emailInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+            const codeVal = normalizeDigits(document.getElementById('codeInput').value);
+
+            if (!email || !password || !codeVal) return;
+
+            btn.disabled = true;
+            btn.textContent = t.processing;
+            try {
+                const sub = await findSubscriberByCode(codeVal);
+                if (!sub) {
+                    errEl.textContent = t.codeNotFound;
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
+                let userCred;
+                if (window.authMode === 'register') {
+                    const confirmPass = document.getElementById('confirmPasswordInput').value;
+                    if (password !== confirmPass) {
+                        errEl.textContent = t.passwordMismatch;
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    userCred = await createUserWithEmailAndPassword(auth, email, password);
+                    await sendEmailVerification(userCred.user).catch(() => {});
+                    await setDoc(doc(db, PORTAL_USERS_COL, userCred.user.uid), {
+                        email,
+                        code: codeVal,
+                        subscriberId: sub.id,
+                        emailVerifiedSent: true,
+                        updatedAt: new Date().toISOString()
+                    });
+                    alert(t.emailVerifySent);
+                } else {
+                    userCred = await signInWithEmailAndPassword(auth, email, password);
+                    const userDoc = await getDoc(doc(db, PORTAL_USERS_COL, userCred.user.uid)).catch(() => null);
+                    if (userDoc && userDoc.exists() && normalizeDigits(userDoc.data().code) !== codeVal) {
+                        await signOut(auth).catch(() => {});
+                        errEl.textContent = t.codeMismatch;
+                        errEl.classList.remove('hidden');
+                        return;
+                    }
+                    await setDoc(doc(db, PORTAL_USERS_COL, userCred.user.uid), {
+                        email,
+                        code: codeVal,
+                        subscriberId: sub.id,
+                        updatedAt: new Date().toISOString()
+                    }, { merge: true }).catch(() => {});
+                }
+
+                await loadSubscriberDashboard(sub, userCred.user.email);
+            } catch (err) {
+                console.error(err);
+                if (err.code === 'auth/email-already-in-use') {
+                    errEl.textContent = t.emailInUse;
+                } else if (err.code && err.code.startsWith('auth/')) {
+                    errEl.textContent = t.authErrGeneric;
+                } else {
+                    errEl.textContent = t.connErr;
+                }
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = window.authMode === 'login' ? t.loginBtn : t.registerBtn;
+            }
+        });
+    </script>
+</body>
+</html>
